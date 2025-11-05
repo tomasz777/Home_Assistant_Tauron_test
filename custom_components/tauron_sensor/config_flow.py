@@ -19,15 +19,28 @@ class TauronConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors = {}
 
         if user_input is not None:
+            # Sprawdź czy integracja z tym loginem już istnieje
+            await self.async_set_unique_id(user_input[CONF_USERNAME])
+            self._abort_if_unique_id_configured()
+
             # Sprawdź poprawność danych logowania
             api = TauronAPI(user_input[CONF_USERNAME], user_input[CONF_PASSWORD])
-            if await self.hass.async_add_executor_job(api.login):
-                return self.async_create_entry(
-                    title=f"Tauron ({user_input[CONF_USERNAME]})",
-                    data=user_input,
-                )
-            else:
-                errors["base"] = "invalid_auth"
+
+            try:
+                login_result = await self.hass.async_add_executor_job(api.login)
+                if login_result:
+                    return self.async_create_entry(
+                        title=f"Tauron ({user_input[CONF_USERNAME]})",
+                        data=user_input,
+                    )
+                else:
+                    errors["base"] = "invalid_auth"
+            except ConnectionError:
+                errors["base"] = "cannot_connect"
+            except TimeoutError:
+                errors["base"] = "cannot_connect"
+            except Exception:
+                errors["base"] = "unknown"
 
         return self.async_show_form(
             step_id="user",
