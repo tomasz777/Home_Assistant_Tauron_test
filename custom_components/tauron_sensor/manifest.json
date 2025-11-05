@@ -1,10 +1,10 @@
 {
   "domain": "tauron_sensor",
   "name": "Tauron Energy Sensor",
-  "documentation": "https://github.com/your_username/tauron_sensor",
+  "documentation": "https://github.com/tomasz777/Home_Assistant_Tauron_test",
   "dependencies": [],
-  "codeowners": ["@your_username"],
-  "requirements": ["requests"],
+  "codeowners": ["@tomasz777"],
+  "requirements": ["requests", "voluptuous"],
   "version": "1.0.0",
   "config_flow": true,
   "iot_class": "cloud_polling"

@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguracja Tauron eLicznik",
+        "description": "Wprowadź dane logowania do serwisu Tauron eLicznik",
+        "data": {
+          "username": "Login",
+          "password": "Hasło"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nieprawidłowy login lub hasło",
+      "cannot_connect": "Nie można połączyć się z serwerem Tauron",
+      "unknown": "Nieznany błąd"
+    },
+    "abort": {
+      "already_configured": "Ta integracja jest już skonfigurowana"
+    }
+  }
+}
